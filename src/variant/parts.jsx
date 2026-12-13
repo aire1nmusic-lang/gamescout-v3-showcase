@@ -15,6 +15,12 @@ const P = {
   ext: 'M14 3h7v7h-2V6.4l-8.3 8.3-1.4-1.4L17.6 5H14V3ZM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z',
   people: 'M9 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8Zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8 1a3 3 0 1 1 0 6 3 3 0 0 1 0-6ZM2 19c0-3 3.1-5 7-5s7 2 7 5v1H2v-1Zm2.2-1h9.6c-.6-1.2-2.5-2-4.8-2s-4.2.8-4.8 2ZM17 14c2.9 0 5 1.6 5 4v2h-4v-2c0-1-.4-2-1.2-2.8l.2-1.2Z',
   cal: 'M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2V2ZM5 10v9h14v-9H5Zm0-2h14V6H5v2Z',
+  home: 'M3 10.5 12 3l9 7.5v9a1.5 1.5 0 0 1-1.5 1.5H14v-6h-4v6H4.5A1.5 1.5 0 0 1 3 19.5v-9Z',
+  servers: 'M4 4h16v6H4zM4 14h16v6H4zM7 7h2v1H7zm0 10h2v1H7z',
+  trophy: 'M7 3h10v3h4v3a5 5 0 0 1-4.3 4.95A6 6 0 0 1 13 16.8V19h4v2H7v-2h4v-2.2a6 6 0 0 1-3.7-2.85A5 5 0 0 1 3 9V6h4V3Zm0 5H5v1a3 3 0 0 0 2.2 2.9A8 8 0 0 1 7 9V8Zm10 0v1a8 8 0 0 1-.2 2.9A3 3 0 0 0 19 9V8h-2Z',
+  heart: 'M12 21s-8-4.8-9.8-10.2C.5 5.7 5.8 2.2 12 7c6.2-4.8 11.5-1.3 9.8 3.8C20 16.2 12 21 12 21Z',
+  bell: 'M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 20h4a2 2 0 0 1-4 0Z',
+  menu: 'M3 6h18v2H3zM3 11h18v2H3zM3 16h18v2H3z',
 }
 export const Icon = ({ name, size = 20, className }) => <svg className={className} width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d={P[name]} /></svg>
 

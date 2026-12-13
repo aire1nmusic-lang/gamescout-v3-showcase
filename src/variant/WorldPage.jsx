@@ -22,11 +22,14 @@ export default function WorldPage({ world }) {
   const [sort, setSort] = useState('online')
   const [shown, setShown] = useState(PAGE)
   const [sheet, setSheet] = useState(null) // { s, closing }
+  const [noticeOpen, setNoticeOpen] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
   const opener = useRef(null)
   const listRef = useRef(null)
   const searchRef = useRef(null)
 
   useEffect(() => { setShown(PAGE) }, [q, facet, sort])
+  useEffect(() => { setNoticeOpen(false); setMenuOpen(false) }, [world])
 
   // world-level facts for the hero
   const liveAll = byOnline(all)
@@ -77,6 +80,27 @@ export default function WorldPage({ world }) {
     <header className="sc-topbar sc-wrap">
       <a className="sc-brand" href="https://gamescout.online/" target="_blank" rel="noopener noreferrer"><span className="sc-brand__mark" aria-hidden="true">GS</span>GameScout</a>
       <nav className="sc-crumbs" aria-label="Где вы"><span>Миры</span><Icon name="arrow" size={14} /><b>{W.name}</b></nav>
+      <div className="sc-top-actions">
+        <button type="button" className="sc-top-action" aria-label="Уведомления" aria-expanded={noticeOpen} onClick={() => { setNoticeOpen(v => !v); setMenuOpen(false) }}><Icon name="bell" size={20}/></button>
+        <button type="button" className="sc-top-action" aria-label="Меню аккаунта" aria-expanded={menuOpen} onClick={() => { setMenuOpen(v => !v); setNoticeOpen(false) }}><Icon name={menuOpen ? "close" : "menu"} size={20}/></button>
+        {noticeOpen && <div className="sc-popover" role="dialog" aria-label="Уведомления">
+          <div className="sc-popover__head"><b>Уведомления</b><button type="button" aria-label="Закрыть" onClick={() => setNoticeOpen(false)}><Icon name="close" size={18}/></button></div>
+          <p className="sc-popover__caption">Ближайшие открытия и выбор игроков</p>
+          {soonAll.slice(0,4).map(s => <a key={s.id} href={`https://gamescout.online/server/${s.slug}`} target="_blank" rel="noopener noreferrer"><span><b>{s.name}</b><small>{fmtDate(s.launch?.at, { day: 'numeric', month: 'short' })} · открытие</small></span><Icon name="arrow" size={16}/></a>)}
+          {soonAll.length === 0 && <p className="sc-popover__empty">Ближайших открытий пока нет.</p>}
+          <a className="sc-popover__all" href={`https://gamescout.online/openings?game=${({l2:'lineage2',mc:'minecraft',gta:'gtarp'})[world]}`} target="_blank" rel="noopener noreferrer">Все открытия <Icon name="arrow" size={16}/></a>
+        </div>}
+        {menuOpen && <div className="sc-popover sc-menu" role="menu" aria-label="Быстрый доступ">
+          <div className="sc-popover__head"><b>Быстрый доступ</b><button type="button" aria-label="Закрыть" onClick={() => setMenuOpen(false)}><Icon name="close" size={18}/></button></div>
+          {[
+            ['Личный кабинет','/account'],
+            ['Настройки','/account?tab=settings'],
+            ['Добавить сервер','/add-server'],
+            ['Добавить клан или медиа','/add-group'],
+            ['Поддержка','/help'],
+          ].map(([label,path]) => <a key={path} href={`https://gamescout.online${path}`} target="_blank" rel="noopener noreferrer" role="menuitem"><b>{label}</b><Icon name="arrow" size={16}/></a>)}
+        </div>}
+      </div>
     </header>
 
     {/* ---------- HERO ---------- */}
@@ -220,6 +244,17 @@ export default function WorldPage({ world }) {
       <a className="sc-link" href={W.liveSite} target="_blank" rel="noopener noreferrer">{W.name} на gamescout.online <Icon name="ext" size={16} /></a>
     </footer>
 
+    <nav className="sc-mobile-nav" aria-label="Основная навигация">
+      {[
+        ['home','Главная',`https://gamescout.online/${({l2:'lineage-2',mc:'minecraft',gta:'gta-rp'})[world]}`],
+        ['servers','Каталог',`https://gamescout.online/catalog?game=${({l2:'lineage2',mc:'minecraft',gta:'gtarp'})[world]}`],
+        ['trophy','ТОП',`https://gamescout.online/rating?game=${({l2:'lineage2',mc:'minecraft',gta:'gtarp'})[world]}`],
+        ['cal','Открытия',`https://gamescout.online/openings?game=${({l2:'lineage2',mc:'minecraft',gta:'gtarp'})[world]}`],
+        ['heart','Избранное','https://gamescout.online/favorites'],
+      ].map(([icon,label,href], index) => <a key={label} href={href} target="_blank" rel="noopener noreferrer" className={index === 0 ? 'is-active' : ''} aria-current={index === 0 ? 'page' : undefined}>
+        <Icon name={icon} size={21}/><span>{label}</span>
+      </a>)}
+    </nav>
     {sheet && <DetailSheet s={sheet.s} world={world} closing={sheet.closing} onClose={close} />}
   </div>
 }
